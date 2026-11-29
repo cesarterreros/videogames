@@ -1,12 +1,12 @@
 # Specification: Batch 6, polish, analytics audit, anti-exploit hardening, admin command, launch
 
-Status: approved 2026-11-18; plan changes A–J (from batch 5's findings and earlier records) confirmed by you on 2026-11-24. **In progress** on `batch-6-polish-launch`: tasks 0–5 and 7 done (2b included; its both-boosts Odds check moves to a later task); **task 6 waits for the Creator Dashboard** (due about 14:15 UTC on 2026-11-26); plan change L confirmed 2026-11-25; plan change K pending (before task 9); see **Progress** and **Findings**.
+Status: approved 2026-11-18; plan changes A–J (from batch 5's findings and earlier records) confirmed by you on 2026-11-24. **In progress** on `batch-6-polish-launch`: tasks 0–5, 7 and 8 done (2b included; its both-boosts Odds check moves to a later task); **task 6 waits for the Creator Dashboard** (due about 14:15 UTC on 2026-11-26); plan change L confirmed 2026-11-25; plan change K pending (before task 9); see **Progress** and **Findings**.
 
 ## Summary
 
 - **What:** the last batch: polish (coin fly, shake, glow ring, lighting, cave decoration, graphics profiles), an analytics audit, a fuzz test of every remote, a dev-only admin command, the launch checklist, and publishing to a new live experience.
 - **Decided:** the admin command is off in live (allowlist: Studio, or the DEV universe and its owner); the fuzz script lives outside the Rojo project in `roblox/dev/`; you switch the game to Public yourself once the checklist is all ✅. Plan changes A–J (from batch 5's findings) confirmed 2026-11-24.
-- **Status:** in progress. Tasks 0–5 and 7 done (polish, lighting, fuzz review, admin command, [launch checklist](../launch-checklist.md)). Task 6 (analytics audit) has its fixes in and waits for the dashboard (due 2026-11-26). Next: store listing and thumbnails (8), live setup (9), phone playtest (10), final review (11). Plan change L (no `SessionEnd`; Engagement instead) confirmed 2026-11-25.
+- **Status:** in progress. Tasks 0–5, 7 and 8 done (polish, lighting, fuzz review, admin command, [launch checklist](../launch-checklist.md), [store listing](../store-listing.md), thumbnails A/B/D and the icon from staged in-game shots; change J: default pass and product images at launch). Task 6 (analytics audit) has its fixes in and waits for the dashboard (due 2026-11-26). Next: live setup (9), phone playtest (10), final review (11). Plan change L (no `SessionEnd`; Engagement instead) confirmed 2026-11-25.
 - **Pending decision, plan change K (before task 9):** under current Roblox rules the live game starts for age-checked **16+ players only**; reaching all ages needs ID verification, the full questionnaire, a 1,000 R$ refundable fee, and 100 engaged 16+ plays within 60 days.
 
 ## Context
@@ -215,7 +215,7 @@ From batch 5's task 13 findings (T1–T5) and the earlier records' open items. T
 | G | Batch 2 proof | **`Graphics` defaults are full quality** (the phone proof gave 57–60 FPS with 78 crystals, no fallback needed); automatic lowering at a low graphics setting stays. Stress FPS on the phone is measured again after the polish. | 1, 2, 10 |
 | H | Decision 1 | **The admin command uses an allowlist:** Studio, or `game.GameId == GameConfig.DevUniverseId` and the caller is the owner. Stricter than "not the live `GameId`", and it works before a live ID exists. | 5 |
 | I | Batch 5 task 2 | **The live passes and products are created by the orchestrator through Open Cloud** (as for DEV), not by hand. Needs the live universe ID and the `game-pass:write` / `developer-product:write` permissions on again. | 9 |
-| J | Batch 5 "Not included" | **The pass and product icons were never made** (`uploads/icons/` is empty). Decided in task 8: you make them, or launch with the defaults. | 8 |
+| J | Batch 5 "Not included" | **The pass and product icons were never made** (`uploads/icons/` is empty). **Decided in task 8 (2026-11-29): launch with Roblox's default images**; the 15 icons are made after launch and added to the live items then. | 8 |
 
 ### Open items from earlier batches
 
@@ -364,6 +364,21 @@ From batch 5's task 13 findings (T1–T5) and the earlier records' open items. T
   - **Dev feature gates (code):** stress mode in Studio or DEV only; seed top-up in Studio only; `/cg` in Studio or DEV only. Trying them in live is task 10.
   - **Status today:** 11 of 23 rows ✅ (4 of them in DEV, repeated in live), 12 ⏳ (tasks 6, 8, 9, 10), 0 ❌.
 
+- **Task 8 done (2026-11-29, orchestrator + you).**
+  - **Text done:** [docs/store-listing.md](../store-listing.md) has the title "Crystal Grove 💎", the genre (**Simulation → Incremental Simulator**, confirmed by you), the hook and full description, a "What's inside" table of the 5 passes and 10 products (**no prices**, confirmed by you), and a source table that ties every number to its config line at base odds. Rules and limits: Findings → Task 8.
+  - **Checks run:** the description is 971 code points / 976 UTF-16 units / 988 bytes (990 UTF-16 with CRLF newlines), under the 1,000 limit by every count; the hook is 141 characters. Every number was read from `Config` on 2026-11-29. Personal-data scan of the file: none.
+  - **Not checked yet:** that the Game details box accepts the text unchanged (task 9).
+  - **Thumbnails A, B and D done (2026-11-29), from real in-game Studio frames**, cropped to exactly 1920 × 1080 with no scaling. They're in the git-ignored `uploads/tmp/` (`thumbA.png`, `thumbB.png`, `thumbD.png`); **you add the text, then upload them in task 9**. Each is under 3 MB, and the only PNG metadata is sRGB, gamma and pixel density (no text or EXIF chunks).
+    - **The staged crystal (confirmed by you):** one Voidheart on Plot 1, pedestal 2, `Mutation = "Prismatic"`, `SizeRoll = 6.0` (Colossal band), ready 6 h earlier (full +50 % overgrowth), written into **your DEV profile** with `UpdateAsync` from the Play server after kicking the test player (Edit mode's write was refused: "Access forbidden"). Read back after every write. A backup of the profile as it was is in the session scratchpad. The real server shattered it 3 times (re-staged twice); each gave **405.0 ct** (45 × 6.0 × 1.5) and the Codex entry, which confirms the staged rolls went through the normal shatter path.
+    - **A "COLOSSAL!":** the intact crystal, fully overgrown (9.5 studs), from a low camera, with a plain default avatar looking up at it. **B "1 in 333,333":** a close-up of the same intact crystal. **D "SHATTER = 💰":** the burst 0.28 s after the shatter, frozen (below), with shards and flying coin bags.
+    - **What was hidden in every shot:** the HUD, Daily, core GUI and top bar (the top-bar buttons are cropped out), prompts (`ProximityPromptService.Enabled = false`), the pedestal labels, and **Toasts, which name the player** ("<username> found a Colossal Prismatic Voidheart!"). In D also the result card and the floating "+coins" label, because their **"+1.9B" includes Double Coins** (your DEV account owns every pass); a player without it gets 990.0M. Your own avatar was swapped for a plain default one (row 10f).
+    - **How D was frozen:** the shatter was fired from the client (the same `Shatter` remote a tap fires); at 0.21, 0.28 and 0.33 s after the effects appeared, the effect parts and the UI were cloned, so the moment stays on screen after the originals fade. Nothing was moved, recoloured or added.
+    - **Settings during the shots:** Studio's rendering quality was raised from Automatic to Level 21 (Automatic dropped the bloom on the large viewport); it goes back to Automatic when the shots are done. The Device Simulator was off; the viewport was 2156 × 1113.
+  - **Icon done (2026-11-29):** `uploads/tmp/icon.png`, 512 × 512, 389 KB, no text; the same staged crystal (re-staged a third time, not shattered) against the dark purple cave wall, from a window capture. A burst of 12 frames one second apart covered one full hue cycle; frame 02 (magenta glow, purple cave) was picked. The ~1060 px square was scaled down to 512 with high-quality bicubic, the only scaled image. Checked at 150 × 150: it still reads as a glowing crystal. Two yellow empty-pedestal rings stay at the left edge, because a tighter square would cut the crystal or its pedestal ring.
+  - **Studio cleaned up:** the camera loop is stopped, rendering quality is back to Automatic (in Play and in Edit), and Play is stopped (session closed). Pedestal 2 of your DEV profile still holds the staged crystal.
+  - **Change J decided (you, 2026-11-29): launch with the default pass and product images.** The 15 icons are made after launch. Reasons: nothing at launch depends on them, and they can be added to the live items later through Open Cloud.
+  - **Moved to task 9:** checking thumbnails A, B and D **with your text on** (exact wording, odds, nothing in the bottom strip, no personal data, under 3 MB) before you upload them; checklist rows 10d and 10f close then. Also optional: putting your DEV profile back from the backup (read from the save afterwards: 5,940,001,148 coins, 21 shatters, a 405.0 ct weekly best for 2026W48, which also reaches the DEV board; pedestal 2 empty).
+
 ## Findings
 
 ### Task 1: outside facts (checked 2026-11-24)
@@ -489,3 +504,21 @@ More than 50 rejections a minute logs one `Anomaly` event; nobody is kicked. Rem
 
 **For after launch:** all events share a limit of 120 + 20 × CCU per minute (dropped silently past it). Each shatter logs one economy event, so a late-game player using Shatter All could go over their share; check the dashboard's volumes in week 1 before batching.
 
+
+### Task 8: store listing facts and thumbnail truth (2026-11-29)
+
+Pages read through the Studio MCP doc fetcher; each showed `last_updated: 2026-11-24`.
+
+| Fact | Official page | What it says | Effect |
+|---|---|---|---|
+| Description length | [Game descriptions](https://create.roblox.com/docs/production/publishing/descriptions.md) | A **1,000-character** limit; the first ~160 characters are the hook shown in search results and on mobile. No tags or hashtags, no list of controls, **appropriate for all ages**. The page calls its guidelines "experimental". | Only the limit and the content rules are followed, not the search-ranking tips. The text is 976 UTF-16 units. |
+| Name and description | [Publish games](https://create.roblox.com/docs/production/publishing/publish-games-and-places.md) | Summarize the game in the first sentence; repeated or irrelevant keywords "may result in demotion"; one or two emojis in the name are fine. No exact character limit for the name is stated. | "Crystal Grove 💎" has one emoji. |
+| Genre | [Genres](https://create.roblox.com/docs/production/publishing/experience-genres.md) | Set in Publish Settings → Game Details; it can be changed **only once every three months**; Roblox may correct a genre it thinks is wrong. Simulation → Incremental Simulator: "simple repetitive actions to increase a counter". | Incremental Simulator chosen. |
+| Description through Open Cloud | [Places (Open Cloud)](https://create.roblox.com/docs/cloud/reference/features/places.md) | `PATCH …/places/{p}` accepts `updateMask` = `displayName`, `description`, `serverSize`; no length limit is stated. | Task 9 can set the description with the server size, or you paste it. |
+
+**Thumbnail truth (checked against the code):**
+
+- **B's figure is 1 in 333,333, not 1 in 333,000.** Colossal (0.002) × Prismatic (0.0015) = 0.000003; the two are separate draws at planting (`CrystalService.luau:157-158`). And it is true only for a crystal that is **both**: a Prismatic alone is about 1 in 667. So B's scene must show both (the result card's "COLOSSAL!" on a Prismatic), or its text must say "1 in 667". Checklist row 10d is updated with this.
+- **A's "giant crystal" isn't drawn by the game.** The 3D model's scale follows only the growth curve and overgrowth (at most ×1.5 × 1.04 pulse, `CrystalRenderer.luau:163`) and the seed tier (3 + 0.3 × tier studs high, `CrystalBuilder.luau:124`); `SizeRoll` shows only on the result card. The largest real crystal is a fully overgrown tier-10 Voidheart, about 9 studs (about twice an avatar's height).
+- **No "cracking" stage, and Prismatic is one colour at a time.** A shatter bursts at once (white flash for Prismatic, then shards and coins; `EffectsController`), and the whole crystal shows one hue that cycles about every 12 s (`CrystalVisuals.setPrismaticHue`). B became a close-up of the intact crystal; each shot shows one hue, not a rainbow.
+- **Shot-taking lessons (Studio, 2026-11-29):** the Device Simulator can't be switched off during Play; with Rendering quality on Automatic the large viewport lost its bloom; the default camera script resets a Scriptable camera, so a loop re-applied it every frame; Win + PrtScn saved nothing while Studio was focused, but a PowerShell window capture (`CopyFromScreen`, DPI-aware) worked; the MCP's `screen_capture` is downscaled (1920 × 991) and leaves out AlwaysOnTop billboards, which is how the "+1.9B" label first slipped into D.

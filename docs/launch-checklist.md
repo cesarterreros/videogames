@@ -2,7 +2,7 @@
 
 The game goes public only when every row below is ✅. Each ✅ names its evidence. The full details are in the batch records, mostly [batch 6](decisions/2026-11-18-batch-6-polish-and-launch.md).
 
-Built from the MVP's "Acceptance criteria for launch", batch 6's acceptance criteria and launch steps, and Step 5's thumbnail rules. Last updated 2026-11-25 (batch 6, task 7).
+Built from the MVP's "Acceptance criteria for launch", batch 6's acceptance criteria and launch steps, and Step 5's thumbnail rules. Last updated 2026-11-29 (batch 6, task 8 done: rows 10d and 10f, launch steps 3 and 6, change J).
 
 **Status:** ✅ passed (evidence given) · ⏳ not checked yet (the task that checks it) · ❌ failed (blocks launch)
 
@@ -26,9 +26,9 @@ Built from the MVP's "Acceptance criteria for launch", batch 6's acceptance crit
 | 10a | **Content:** no copyrighted names or assets | ✅ | Task 7: no other game or brand names in `roblox/src`; procedural art only; the only external assets are the 7 sounds. |
 | 10b | **Content:** all audio is licensed from Roblox or made by you | ✅ | All 7 sound IDs are Creator Store assets whose creator is exactly "Roblox" (batch 4, task 2). |
 | 10c | **Content:** the content ratings questionnaire is complete | ⏳ task 9 | — |
-| 10d | **Content:** odds in the thumbnails and description are true (derived from `Config.Rolls`) | ⏳ task 8 | Thumbnail B's "1 in 333,000" comes from the MVP amendment. |
+| 10d | **Content:** odds in the thumbnails and description are true (derived from `Config.Rolls`) | ⏳ task 9 | **Description: done.** Every number in [store-listing.md](store-listing.md) is tied to its config line at base odds (2026-11-29). **Thumbnails A, B, D: images made (2026-11-29), text not added yet.** B's true figure is **1 in 333,333** (Colossal 0.002 × Prismatic 0.0015, two separate draws), not "1 in 333,000", and only for a crystal that is both; B shows exactly such a crystal (staged Colossal Prismatic, 405.0 ct at its shatter). D shows no coin number (the in-game "+1.9B" includes Double Coins). Re-checked when the text is on. |
 | 10e | **Content:** no personal data in the repo | ✅ | Task 7 scan of all 132 tracked and untracked files: no email, name, account ID, username, local user path or key. Repeated before the final commit. |
-| 10f | **Content:** no personal data in the store listing | ⏳ task 8 | — |
+| 10f | **Content:** no personal data in the store listing | ⏳ task 9 | **Text: none** (scan of store-listing.md, 2026-11-29). **Thumbnails A, B, D: none** (a plain default avatar, no name tags or toasts, PNG metadata only sRGB/gamma/density). **Icon: none** (512 × 512, no text, same metadata check). The final thumbnails with your text are still to check. |
 | 11a | **Dev features off in live (code):** stress mode, the seed top-up and the admin command | ✅ | Stress mode only in Studio or `GameId == DevUniverseId` (`CrystalRenderer`); top-up only in Studio (`CrystalService.studioTopUp`); `/cg` created only in Studio or DEV, owner only (`AdminCommands.existsHere` / `isAllowed`, 12 tests). |
 | 11b | **Dev features off in live (tried):** each one tried in the published live build | ⏳ task 10 | — |
 | 12 | **Tests:** `lune run tests` passes, StyLua is clean, the build succeeds | ✅ | 2026-11-25: 289 passed, 0 failed; StyLua clean; `rojo build` succeeds. Run again in task 11. |
@@ -42,10 +42,10 @@ Plan change K (launch audience) is **pending**. Steps 4, 8 and 9 follow it once 
 |---|---|---|---|
 | 1 | Create the live experience **"Crystal Grove 💎"** (Studio: File → Publish As → Create new experience), separate from DEV. **Studio API access stays off** for live. | You | ⏳ task 9 |
 | 2 | **Server size 6** (Open Cloud `serverSize`, or the Dashboard). DEV is 50; live must be 6. | Orchestrator or you | ⏳ task 9 |
-| 3 | **Genre and description** from `docs/store-listing.md`: no promotional claims, true odds. | You (text from task 8) | ⏳ task 8–9 |
+| 3 | **Genre and description** from `docs/store-listing.md`: no promotional claims, true odds. | You (text from task 8, done) | ⏳ task 9 |
 | 4 | **Content ratings questionnaire:** Creator Dashboard → the game → Publish settings → Content ratings → Get a rating. Name, description and genre must be saved first; the rating takes 15–60 min. | You | ⏳ task 9 |
 | 5 | **5 passes and 10 products in live**, created through Open Cloud (change I): same names and prices, free trials off; live IDs in `IdsByGameId`. Then **opt the 15 items out of Managed Pricing** until week 2 (Monetization → Managed Pricing). | Orchestrator, then you | ⏳ task 9 |
-| 6 | **Icon and thumbnails** (rules below) uploaded; 2 or more active thumbnails turn personalization on. | You | ⏳ task 8–9 |
+| 6 | **Icon and thumbnails** (rules below) uploaded; 2 or more active thumbnails turn personalization on. Images made in task 8 (`uploads/tmp/`); your text added and checked first. | You | ⏳ task 9 |
 | 7 | **Publish:** `rojo build -o CrystalGrove.rbxlx`, open it in Studio, File → Publish to the live experience. The template Baseplate and SpawnLocation must be absent. | You, guided | ⏳ task 9 |
 | 8 | **Phone playtest:** 2–3 people, 15 minutes, using section 1. With change K, testers can join through the "invite up to 10 friends" preview. | You + testers | ⏳ task 10 |
 | 9 | **Release:** only when section 1 is all ✅. Under change K: age-checked 16+ first; all ages after Roblox's evaluation (100 engaged 16+ plays within 60 days, with ID verification, 2FA, the full questionnaire and the refundable fee). | **You** | ⏳ after task 11 |
@@ -55,4 +55,4 @@ Plan change K (launch audience) is **pending**. Steps 4, 8 and 9 follow it once 
 - **Thumbnails A, B and D at launch:** A "COLOSSAL!" (a small avatar under a giant rainbow crystal), B "1 in 333,000" (a cracking Prismatic crystal), D "SHATTER = 💰" (mid-explosion). C and E are kept for later tests.
 - 16:9, 1920 × 1080, each under 3 MB; real in-game scenes only; at most 3 words; nothing important in the bottom strip; odds must be true.
 - **Icon:** 512 × 512, a Prismatic crystal on dark purple, no text; check it at 150 × 150.
-- **Pass and product icons** (change J): you make them in task 8, or launch with the defaults.
+- **Pass and product icons** (change J, decided 2026-11-29): **launch with Roblox's default images**; the 15 icons are made after launch.
